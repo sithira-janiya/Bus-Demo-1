@@ -1,0 +1,14 @@
+# Netlify config — this repo's root IS the frontend app.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback so client-side routes (e.g. /trip/:id) resolve to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# NOTE: the production backend URL is NOT set here. Set it in the Netlify UI:
+#   Site settings → Environment variables → VITE_PB_URL = https://<your-render-app>.onrender.com
+# (Vite inlines VITE_* vars at build time, so add it before/with the first deploy.)
